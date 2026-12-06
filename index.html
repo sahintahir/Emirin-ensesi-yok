@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EMİR'İN ENSESİ YOOOOOK!</title>
+<meta name="description" content="Bilim camiasını sarsan gerçek: Emir'in ensesi yok." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚨</text></svg>" />
+<style>
+  /* ============================================================
+     GENEL SIFIRLAMA
+     ============================================================ */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --pembe: #ff0066;
+    --sari: #ffe600;
+    --siyah: #111;
+    --beyaz: #fff;
+    --yesil: #00ff88;
+    --mavi: #00d4ff;
+  }
+
+  /* ============================================================
+     GÖVDE — GÖKKUŞAĞI + TİTREME
+     ============================================================ */
+  body {
+    min-height: 100vh;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive, sans-serif;
+    background: linear-gradient(45deg,
+      #ff0000, #ff8800, #ffff00, #00ff00,
+      #00ffff, #0088ff, #8800ff, #ff00ff, #ff0000);
+    background-size: 500% 500%;
+    animation: gokkusagi 4s ease infinite;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    cursor: crosshair;
+  }
+
+  @keyframes gokkusagi {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  body.parti {
+    animation: gokkusagi 0.6s ease infinite, partiTitret 0.1s infinite;
+  }
+
+  @keyframes partiTitret {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    25%  { transform: translate(3px, -3px) rotate(0.5deg); }
+    50%  { transform: translate(-3px, 3px) rotate(-0.5deg); }
+    75%  { transform: translate(3px, 3px) rotate(0.5deg); }
+    100% { transform: translate(-3px, -3px) rotate(-0.5deg); }
+  }
+
+  /* ============================================================
+     ANA KART
+     ============================================================ */
+  .kart {
+    width: min(760px, 96vw);
+    background: rgba(255, 255, 255, 0.94);
+    border: 6px solid var(--siyah);
+    border-radius: 28px;
+    box-shadow:
+      0 0 0 6px var(--pembe),
+      0 0 60px rgba(0, 0, 0, 0.55),
+      inset 0 0 40px rgba(255, 0, 102, 0.08);
+    padding: 28px 22px 32px;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+    backdrop-filter: blur(2px);
+  }
+
+  /* ============================================================
+     BAŞLIK
+     ============================================================ */
+  h1 {
+    font-size: clamp(1.6rem, 6vw, 3.2rem);
+    line-height: 1.05;
+    color: var(--pembe);
+    text-shadow:
+      3px 3px 0 var(--siyah),
+      -2px -2px 0 var(--sari),
+      0 0 22px rgba(255, 0, 102, 0.7);
+    animation: baslikTitret 0.12s infinite;
+    margin-bottom: 6px;
+    user-select: none;
+    word-break: break-word;
+  }
+
+  @keyframes baslikTitret {
+    0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+    25%  { transform: translate(2px, -2px) rotate(0.8deg) scale(1.01); }
+    50%  { transform: translate(-2px, 2px) rotate(-0.8deg) scale(0.99); }
+    75%  { transform: translate(2px, 2px) rotate(0.6deg) scale(1.01); }
+    100% { transform: translate(-2px, -2px) rotate(-0.6deg) scale(1); }
+  }
+
+  .altbaslik {
+    font-size: clamp(0.85rem, 2.4vw, 1.1rem);
+    color: #444;
+    margin-bottom: 18px;
+    font-style: italic;
+  }
+
+  /* ============================================================
+     EMİR SAHNESİ
+     ============================================================ */
+  .sahne {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    min-height: 240px;
+    margin: 10px 0 18px;
+    padding: 10px;
+    border: 4px dashed var(--pembe);
+    border-radius: 20px;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(255, 230, 0, 0.15),
+      rgba(255, 230, 0, 0.15) 12px,
+      rgba(255, 0, 102, 0.1) 12px,
+      rgba(255, 0, 102, 0.1) 24px
+    );
+    overflow: hidden;
+  }
+
+  .emir {
+    font-size: clamp(5rem, 18vw, 9rem);
+    line-height: 1;
+    animation: emirNefes 2.2s ease-in-out infinite;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    user-select: none;
+    position: relative;
+    z-index: 2;
+  }
+
+  @keyframes emirNefes {
+    0%, 100% { transform: scale(1) rotate(-1deg); }
+    50%      { transform: scale(1.06) rotate(1deg); }
+  }
+
+  /* Soru işaretli "ense" yeri — boşluk */
+  .enseYeri {
+    width: clamp(70px, 18vw, 120px);
+    height: clamp(70px, 18vw, 120px);
+    border: 5px dashed #999;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(2rem, 8vw, 4rem);
+    color: #999;
+    background: rgba(255, 255, 255, 0.6);
+    animation: ensePulse 1.4s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+  }
+
+  @keyframes ensePulse {
+    0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 rgba(255, 0, 102, 0.6); }
+    50%      { transform: scale(1.12) rotate(8deg); box-shadow: 0 0 0 16px rgba(255, 0, 102, 0); }
+  }
+
+  /* "YOK!" damgası */
+  .damga {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: #ff0000;
+    color: #fff;
+    font-weight: 900;
+    font-size: clamp(1rem, 3.5vw, 1.6rem);
+    padding: 6px 14px;
+    border: 3px solid #fff;
+    border-radius: 10px;
+    transform: rotate(12deg);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+    animation: damgaZipla 0.9s ease-in-out infinite;
+    z-index: 3;
+    letter-spacing: 2px;
+  }
+
+  @keyframes damgaZipla {
+    0%, 100% { transform: rotate(12deg) scale(1); }
+    50%      { transform: rotate(12deg) scale(1.15); }
+  }
+
+  /* Sahne içi uçan soru işaretleri */
+  .ucan {
+    position: absolute;
+    font-weight: 900;
+    color: var(--pembe);
+    pointer-events: none;
+    animation: uc 3s linear forwards;
+    z-index: 1;
+  }
+
+  @keyframes uc {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-260px) rotate(720deg); opacity: 0; }
+  }
+
+  /* ============================================================
+     BUTONLAR
+     ============================================================ */
+  .butonlar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: clamp(0.95rem, 2.6vw, 1.35rem);
+    font-weight: 900;
+    padding: 14px 22px;
+    border: 4px solid var(--siyah);
+    border-radius: 16px;
+    cursor: pointer;
+    color: #fff;
+    background: var(--pembe);
+    box-shadow: 0 6px 0 var(--siyah);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s;
+    user-select: none;
+    letter-spacing: 0.5px;
+  }
+
+  button:hover {
+    transform: translateY(-3px) scale(1.05) rotate(-2deg);
+    box-shadow: 0 9px 0 var(--siyah);
+  }
+
+  button:active {
+    transform: translateY(4px) scale(0.98);
+    box-shadow: 0 2px 0 var(--siyah);
+  }
+
+  button:focus-visible {
+    outline: 4px solid var(--mavi);
+    outline-offset: 3px;
+  }
+
+  button.ikincil { background: #7c00ff; }
+  button.ucuncu  { background: #00a86b; }
+  button.dorduncu{ background: #ff8800; }
+  button.besinci { background: #0088ff; }
+
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 6px 0 var(--siyah);
+  }
+
+  /* ============================================================
+     SONUÇ ALANI
+     ============================================================ */
+  .sonucKutu {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 6px;
+    padding: 10px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.06);
+    border: 3px dotted #bbb;
+  }
+
+  #sonuc {
+    font-size: clamp(1rem, 3.2vw, 1.5rem);
+    font-weight: 900;
+    color: #d10000;
+    text-shadow: 1px 1px 0 #fff;
+    word-break: break-word;
+  }
+
+  /* ============================================================
+     SAYAÇ + İSTATİSTİK
+     ============================================================ */
+  .istatistik {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    font-size: 0.95rem;
+  }
+
+  .istatistik .kutu {
+    background: #fffbe6;
+    border: 3px solid var(--siyah);
+    border-radius: 12px;
+    padding: 10px 8px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  .istatistik .kutu b {
+    display: block;
+    font-size: 1.4rem;
+    color: var(--pembe);
+  }
+
+  .istatistik .kutu span {
+    font-size: 0.78rem;
+    color: #555;
+  }
+
+  /* ============================================================
+     MİNİ OYUN
+     ============================================================ */
+  .oyun {
+    margin-top: 22px;
+    border-top: 4px dashed var(--pembe);
+    padding-top: 18px;
+  }
+
+  .oyun h2 {
+    font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+    color: #7c00ff;
+    margin-bottom: 6px;
+    text-shadow: 2px 2px 0 var(--sari);
+  }
+
+  .oyunAciklama {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 12px;
+  }
+
+  .oyunAlani {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: #0b0b1a;
+    border: 5px solid var(--siyah);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: crosshair;
+    box-shadow: inset 0 0 30px rgba(0, 212, 255, 0.25);
+  }
+
+  .hedef {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    background: radial-gradient(circle at 30% 30%, #fff, var(--sari));
+    border: 3px solid #000;
+    box-shadow: 0 0 18px var(--sari);
+    user-select: none;
+    transition: transform 0.08s;
+    animation: hedefPulse 0.8s ease-in-out infinite;
+  }
+
+  @keyframes hedefPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.15); }
+  }
+
+  .oyunBilgi {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-weight: 900;
+    font-size: 0.95rem;
+    color: #222;
+  }
+
+  /* ============================================================
+     KONFETİ
+     ============================================================ */
+  .konfeti {
+    position: fixed;
+    top: -20px;
+    width: 12px;
+    height: 12px;
+    z-index: 999;
+    pointer-events: none;
+    animation: konfetiDus 2.6s linear forwards;
+  }
+
+  @keyframes konfetiDus {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(900deg); opacity: 0.9; }
+  }
+
+  /* ============================================================
+     BİLDİRİM (TOAST)
+     ============================================================ */
+  #toastAlani {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1000;
+    max-width: 320px;
+  }
+
+  .toast {
+    background: var(--siyah);
+    color: var(--sari);
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 3px solid var(--sari);
+    font-weight: 900;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    animation: toastGir 0.3s ease-out;
+    word-break: break-word;
+  }
+
+  .toast.kotu { border-color: #ff0044; color: #ff99bb; }
+  .toast.iyi  { border-color: var(--yesil); color: var(--yesil); }
+
+  @keyframes toastGir {
+    from { transform: translateX(120%); opacity: 0; }
+    to   { transform: translateX(0); opacity: 1; }
+  }
+
+  .toast.cikis {
+    animation: toastCik 0.3s ease-in forwards;
+  }
+
+  @keyframes toastCik {
+    to { transform: translateX(120%); opacity: 0; }
+  }
+
+  /* ============================================================
+     ALT BİLGİ
+     ============================================================ */
+  .altbilgi {
+    margin-top: 22px;
+    font-size: 0.8rem;
+    color: #555;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .altbilgi code {
+    background: #222;
+    color: var(--yesil);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+  }
+
+  /* ============================================================
+     ENGELLİ / HAREKET AZALTMA
+     ============================================================ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  /* ============================================================
+     MOBİL
+     ============================================================ */
+  @media (max-width: 480px) {
+    .kart { padding: 20px 12px 24px; border-radius: 20px; }
+    button { padding: 12px 16px; }
+    .oyunAlani { height: 180px; }
+    #toastAlani { right: 8px; left: 8px; max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= BİLDİRİM ALANI ================= -->
+  <div id="toastAlani" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ================= ANA KART ================= -->
+  <main class="kart">
+    <h1 id="baslik">EMİR'İN ENSESİ YOOOOOK!</h1>
+    <p class="altbaslik">Bilim camiasını sarsan gerçek: Emir'in ensesi <b>yok</b>. 🚨</p>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="sahne" id="sahne" aria-label="Emir'in ensesi sahnesi">
+      <div class="emir" id="emir" title="Emir (ensesi yok)">🧑</div>
+      <div class="enseYeri" id="enseYeri" title="Ense yeri (boş)">?</div>
+      <div class="damga">YOK!</div>
+    </section>
+
+    <!-- ================= BUTONLAR ================= -->
+    <div class="butonlar">
+      <button id="btnAra"   class="birincil">🔍 ENSE ARA</button>
+      <button id="btnPanik" class="ikincil">😱 PANİK YAP</button>
+      <button id="btnParti" class="ucuncu">🎉 PARTİ MODU</button>
+      <button id="btnFirlat" class="dorduncu">🚀 SORU İŞARETİ FIRLAT</button>
+      <button id="btnSes"   class="besinci">🔊 SES: AÇIK</button>
+    </div>
+
+    <!-- ================= SONUÇ ================= -->
+    <div class="sonucKutu">
+      <p id="sonuc">Ense aramak için butona bas... ama bulamayacaksın. 💀</p>
+    </div>
+
+    <!-- ================= İSTATİSTİK ================= -->
+    <section class="istatistik" aria-label="İstatistikler">
+      <div class="kutu"><b id="statArama">0</b><span>Ense Arama Denemesi</span></div>
+      <div class="kutu"><b id="statBulunan">0</b><span>Bulunan Ense</span></div>
+      <div class="kutu"><b id="statPanik">0</b><span>Panik Sayısı</span></div>
+      <div class="kutu"><b id="statRekor">0</b><span>Oyun Rekoru</span></div>
+    </section>
+
+    <!-- ================= MİNİ OYUN ================= -->
+    <section class="oyun" aria-label="Ense bulma oyunu">
+      <h2>🎯 ENSE BULMA OYUNU (İMKANSIZ)</h2>
+      <p class="oyunAciklama">
+        Ekranda beliren "ense" simgelerine tıkla. Ama unutma: <b>Emir'in ensesi yok.</b>
+        Yine de şansını dene!
+      </p>
+      <div class="oyunAlani" id="oyunAlani" tabindex="0" aria-label="Oyun alanı"></div>
+      <div class="oyunBilgi">
+        <span>Skor: <b id="oyunSkor">0</b></span>
+        <span>Süre: <b id="oyunSure">20</b>s</span>
+        <span>Durum: <b id="oyunDurum">Hazır</b></span>
+      </div>
+      <div class="butonlar" style="margin-top:12px;">
+        <button id="btnOyunBasla" class="birincil">▶️ OYUNU BAŞLAT</button>
+      </div>
+    </section>
+
+    <!-- ================= ALT BİLGİ ================= -->
+    <footer class="altbilgi">
+      <p>MIT Lisansı — <b>Ense Yok License</b> 📜</p>
+      <p>Ense bulursan <code>git push</code> at. Ama bulamazsın. Çünkü yok.</p>
+      <p id="yil"></p>
+    </footer>
+  </main>
+
+<script>
+/* ================================================================
+   EMİR'İN ENSESİ YOK — TAM SÜRÜM JS
+   Bölümler:
+   1) Yardımcılar
+   2) Ses motoru (Web Audio API — dosya gerekmez)
+   3) Toast bildirimleri
+   4) Konfeti
+   5) Durum (state) + localStorage
+   6) Ana butonlar
+   7) Panik modu
+   8) Parti modu
+   9) Soru işareti fırlatma
+   10) Uçan soru işaretleri
+   11) Mini oyun
+   12) Başlık flicker + klavye kısayolları
+   13) Başlangıç
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   1) YARDIMCILAR
+   ---------------------------------------------------------------- */
+const $ = (sel) => document.querySelector(sel);
+const rastgele = (min, max) => Math.random() * (max - min) + min;
+const rastgeleInt = (min, max) => Math.floor(rastgele(min, max + 1));
+const sec = (dizi) => dizi[rastgeleInt(0, dizi.length - 1)];
+const sinirla = (v, min, max) => Math.max(min, Math.min(max, v));
+
+/* ----------------------------------------------------------------
+   2) SES MOTORU — Web Audio API ile üretilen efektler
+   ---------------------------------------------------------------- */
+const Ses = (() => {
+  let ctx = null;
+  let acik = true;
+
+  function baglam() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+
+  function ton(frekans, sure, tip = "square", hacim = 0.06, kayma = 0) {
+    if (!acik) return;
+    const c = baglam();
+    if (!c) return;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = tip;
+    osc.frequency.setValueAtTime(frekans, c.currentTime);
+    if (kayma) {
+      osc.frequency.exponentialRampToValueAtTime(
+        Math.max(40, frekans + kayma),
+        c.currentTime + sure
+      );
+    }
+    gain.gain.setValueAtTime(hacim, c.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + sure);
+    osc.connect(gain).connect(c.destination);
+    osc.start();
+    osc.stop(c.currentTime + sure + 0.02);
+  }
+
+  return {
+    get acik() { return acik; },
+    degistir() { acik = !acik; return acik; },
+    yok() {
+      // "YOK!" — alçalan iki ton
+      ton(660, 0.12, "square", 0.07, -220);
+      setTimeout(() => ton(330, 0.18, "square", 0.07, -120), 110);
+    },
+    bulundu() {
+      // sahte bulundu (asla olmaz ama olsun)
+      ton(523, 0.1, "sine", 0.08);
+      setTimeout(() => ton(659, 0.1, "sine", 0.08), 100);
+      setTimeout(() => ton(784, 0.2, "sine", 0.08), 200);
+    },
+    panik() {
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => ton(rastgele(300, 900), 0.08, "sawtooth", 0.05), i * 70);
+      }
+    },
+    tik() { ton(880, 0.05, "square", 0.04); },
+    parti() {
+      const notalar = [523, 587, 659, 784, 880, 1047];
+      notalar.forEach((n, i) => setTimeout(() => ton(n, 0.18, "triangle", 0.07), i * 90));
+    },
+    hata() { ton(180, 0.25, "sawtooth", 0.07, -80); },
+  };
+})();
+
+/* ----------------------------------------------------------------
+   3) TOAST BİLDİRİMLERİ
+   ---------------------------------------------------------------- */
+const Toast = (() => {
+  const alan = $("#toastAlani");
+  const MAX = 4;
+
+  return function toast(mesaj, tur = "", sure = 3200) {
+    if (!alan) return;
+    // çok fazla toast birikmesin
+    while (alan.children.length >= MAX) alan.firstChild.remove();
+
+    const el = document.createElement("div");
+    el.className = "toast " + tur;
+    el.textContent = mesaj;
+    alan.appendChild(el);
+
+    setTimeout(() => {
+      el.classList.add("cikis");
+      el.addEventListener("animationend", () => el.remove(), { once: true });
+    }, sure);
+  };
+})();
+
+/* ----------------------------------------------------------------
+   4) KONFETİ
+   ---------------------------------------------------------------- */
+function konfetiPatlat(adet = 40) {
+  const renkler = ["#ff0066", "#ffe600", "#00ff88", "#00d4ff", "#7c00ff", "#ff8800"];
+  for (let i = 0; i < adet; i++) {
+    const el = document.createElement("div");
+    el.className = "konfeti";
+    el.style.left = rastgele(0, 100) + "vw";
+    el.style.background = sec(renkler);
+    el.style.width = rastgeleInt(8, 16) + "px";
+    el.style.height = rastgeleInt(8, 16) + "px";
+    el.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+    el.style.animationDuration = rastgele(1.8, 3.2) + "s";
+    el.style.animationDelay = rastgele(0, 0.4) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3800);
+  }
+}
+
+/* ----------------------------------------------------------------
+   5) DURUM + localStorage
+   ---------------------------------------------------------------- */
+const State = {
+  arama: 0,
+  bulunan: 0,
+  panik: 0,
+  rekor: 0,
+
+  yukle() {
+    try {
+      const veri = JSON.parse(localStorage.getItem("enseYokState") || "{}");
+      this.arama = veri.arama || 0;
+      this.bulunan = veri.bulunan || 0;
+      this.panik = veri.panik || 0;
+      this.rekor = veri.rekor || 0;
+    } catch (_) { /* sessiz geç */ }
+  },
+
+  kaydet() {
+    try {
+      localStorage.setItem("enseYokState", JSON.stringify({
+        arama: this.arama,
+        bulunan: this.bulunan,
+        panik: this.panik,
+        rekor: this.rekor,
+      }));
+    } catch (_) { /* sessiz geç */ }
+  },
+
+  guncelle() {
+    const sa = $("#statArama");
+    const sb = $("#statBulunan");
+    const sp = $("#statPanik");
+    const sr = $("#statRekor");
+    if (sa) sa.textContent = this.arama;
+    if (sb) sb.textContent = this.bulunan;
+    if (sp) sp.textContent = this.panik;
+    if (sr) sr.textContent = this.rekor;
+    this.kaydet();
+  },
+};
+
+/* ----------------------------------------------------------------
+   6) ANA BUTONLAR
+   ---------------------------------------------------------------- */
+const MESAJLAR = [
+  "ARADIK AMA YOK! 😱",
+  "ENSE BULUNAMADI! 🚨",
+  "EMİR'İN ENSESİ YOOOOOK!",
+  "404 — ENSE NOT FOUND",
+  "Eskiden vardı... ama artık yok! 💀",
+  "Bilim insanları açıklayamıyor! 🤯",
+  "ENSE KAYIP İLANI: Kayıp ense aranıyor!",
+  "Ense arama ekibi gönderildi. Sonuç: YOK.",
+  "Kuantum fiziği bile açıklayamıyor. Ense yok.",
+  "NASA'ya sorduk: 'Ense yok' dediler. 🚀",
+  "Ense bulundu sanmıştık. Meğer yokmuş. 😔",
+  "Ensemin olmadığına dair %100 kanıt: YOK.",
+  "Arama tamamlandı: 0 ense, 1 Emir. 🧑",
+  "Ense aranıyor... aranıyor... aranıyor... YOK!",
+  "Sen hâlâ ense arıyor musun? YOK İŞTE! 😂",
+];
+
+function enseAra() {
+  State.arama++;
+  State.guncelle();
+
+  const sonuc = $("#sonuc");
+  const mesaj = sec(MESAJLAR);
+
+  sonuc.textContent = mesaj;
+  sonuc.style.transform = "scale(1.2)";
+  setTimeout(() => (sonuc.style.transform = "scale(1)"), 180);
+
+  // sahneye uçan soru işaretleri
+  soruIsaretiFirlat(6);
+  Ses.yok();
+
+  // %1 ihtimalle "sahte bulundu" şakası
+  if (Math.random() < 0.01) {
+    State.bulunan++;
+    State.guncelle();
+    sonuc.textContent = "😱 ENS... YOK! Şaka şaka, YOK!";
+    Toast("Sahte alarm! Ense hâlâ yok. 💀", "kotu");
+    Ses.hata();
+  }
+
+  // her 10 aramada bir kutlama
+  if (State.arama % 10 === 0) {
+    Toast(`Tebrikler! ${State.arama} kez ense aradın ve hâlâ yok! 🎉`, "iyi");
+    konfetiPatlat(24);
+  }
+}
+
+/* ----------------------------------------------------------------
+   7) PANİK MODU
+   ---------------------------------------------------------------- */
+const PANIK_MESAJLARI = [
+  "AAAAAAA! 😱😱😱",
+  "ENSE YOK ENSE YOK!",
+  "EMİR NAPIYON??",
+  "KOŞUN ENSE YOK!",
+  "DÜNYA DURDU! ENSE YOK!",
+  "ALARM! ALARM! ENSE YOK! 🚨",
+  "HERKES SAKİN OLSUN... ENSEMİZ YOK! 💀",
+  "BU BİR DRILL DEĞİL! ENSE YOK!",
+];
+
+let panikKilit = false;
+
+function panikYap() {
+  if (panikKilit) return;
+  panikKilit = true;
+
+  State.panik++;
+  State.guncelle();
+
+  const sonuc = $("#sonuc");
+  sonuc.textContent = sec(PANIK_MESAJLARI);
+  Ses.panik();
+
+  // ekranı salla
+  const kart = document.querySelector(".kart");
+  const baslangicTransform = kart.style.transform;
+
+  let i = 0;
+  const interval = setInterval(() => {
+    const x = rastgele(-12, 12);
+    const y = rastgele(-12, 12);
+    const r = rastgele(-2, 2);
+    kart.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg)`;
+    if (++i > 24) {
+      clearInterval(interval);
+      kart.style.transform = baslangicTransform || "";
+      panikKilit = false;
+    }
+  }, 45);
+
+  // arka planı kırmızıya çevir (kısa süreli)
+  const eskiFiltre = document.body.style.filter;
+  document.body.style.filter = "hue-rotate(-40deg) saturate(2.2)";
+  setTimeout(() => {
+    document.body.style.filter = eskiFiltre;
+  }, 900);
+
+  Toast("PANİK MODU AKTİF! 🚨 (ense hâlâ yok)", "kotu");
+}
+
+/* ----------------------------------------------------------------
+   8) PARTİ MODU
+   ---------------------------------------------------------------- */
+let partiAktif = false;
+let partiInterval = null;
+
+function partiDegistir() {
+  partiAktif = !partiAktif;
+  document.body.classList.toggle("parti", partiAktif);
+
+  const btn = $("#btnParti");
+  if (btn) btn.textContent = partiAktif ? "🛑 PARTİYİ DURDUR" : "🎉 PARTİ MODU";
+
+  if (partiAktif) {
+    Ses.parti();
+    konfetiPatlat(60);
+    Toast("PARTİ BAŞLADI! 🎉🎊 (ense yok ama parti var)", "iyi");
+    partiInterval = setInterval(() => {
+      konfetiPatlat(12);
+      soruIsaretiFirlat(3);
+      if (Math.random() < 0.3) Ses.tik();
+    }, 900);
+  } else {
+    if (partiInterval) clearInterval(partiInterval);
+    partiInterval = null;
+    Toast("Parti bitti. Ense hâlâ yok. 😔", "kotu");
+  }
+}
+
+/* ----------------------------------------------------------------
+   9) SORU İŞARETİ FIRLATMA (sahne içinde uçan)
+   ---------------------------------------------------------------- */
+function soruIsaretiFirlat(adet = 10) {
+  const sahne = $("#sahne");
+  if (!sahne) return;
+  for (let i = 0; i < adet; i++) {
+    const el = document.createElement("span");
+    el.className = "ucan";
+    el.textContent = "?";
+    el.style.left = rastgele(5, 90) + "%";
+    el.style.bottom = rastgele(-10, 20) + "%";
+    el.style.fontSize = rastgeleInt(14, 42) + "px";
+    el.style.animationDuration = rastgele(1.8, 3.4) + "s";
+    el.style.color = sec(["#ff0066", "#7c00ff", "#0088ff", "#ff8800"]);
+    sahne.appendChild(el);
+    setTimeout(() => el.remove(), 3600);
+  }
+}
+
+/* ----------------------------------------------------------------
+   10) SES AÇ/KAPAT
+   ---------------------------------------------------------------- */
+function sesDegistir() {
+  const acik = Ses.degistir();
+  const btn = $("#btnSes");
+  if (btn) btn.textContent = acik ? "🔊 SES: AÇIK" : "🔇 SES: KAPALI";
+  Toast(acik ? "Ses açıldı. YOK! sesini duyacaksın. 🔊" : "Ses kapatıldı. Sessiz YOK. 🔇",
+    acik ? "iyi" : "kotu", 2000);
+}
+
+/* ----------------------------------------------------------------
+   11) MİNİ OYUN — "Ense Bulma Oyunu (İmkansız)"
+   ---------------------------------------------------------------- */
+const Oyun = (() => {
+  const alan = $("#oyunAlani");
+  const skorEl = $("#oyunSkor");
+  const sureEl = $("#oyunSure");
+  const durumEl = $("#oyunDurum");
+  const btnBasla = $("#btnOyunBasla");
+
+  let skor = 0;
+  let sure = 20;
+  let aktif = false;
+  let sureTimer = null;
+  let hedefTimer = null;
+  let hedefler = new Set();
+
+  function hedefOlustur() {
+    if (!aktif) return;
+    if (hedefler.size >= 4) return;
+
+    const boyut = rastgeleInt(44, 60);
+    const maxX = alan.clientWidth - boyut - 8;
+    const maxY = alan.clientHeight - boyut - 8;
+    if (maxX <= 0 || maxY <= 0) return;
+
+    const el = document.createElement("div");
+    el.className = "hedef";
+    el.style.width = boyut + "px";
+    el.style.height = boyut + "px";
+    el.style.left = rastgeleInt(4, Math.max(4, maxX)) + "px";
+    el.style.top = rastgeleInt(4, Math.max(4, maxY)) + "px";
+    el.textContent = sec(["❓", "🧑", "👤", "💀", "🚫"]);
+
+    const tikla = (e) => {
+      e.stopPropagation();
+      if (!aktif) return;
+      skor++;
+      skorEl.textContent = skor;
+      Ses.tik();
+      el.remove();
+      hedefler.delete(el);
+      // nadiren "ense bulundu" şakası
+      if (Math.random() < 0.05) {
+        Toast("Ense buldun sandın! Ama YOK! 😂", "kotu", 1800);
+        skor = Math.max(0, skor - 1);
+        skorEl.textContent = skor;
+        Ses.hata();
+      }
+    };
+
+    el.addEventListener("click", tikla);
+    el.addEventListener("touchstart", tikla, { passive: true });
+
+    alan.appendChild(el);
+    hedefler.add(el);
+
+    // hedef 1.8-3 sn sonra kaybolur
+    setTimeout(() => {
+      if (el.parentNode) {
+        el.remove();
+        hedefler.delete(el);
+      }
+    }, rastgele(1800, 3000));
+  }
+
+  function temizle() {
+    hedefler.forEach((el) => el.remove());
+    hedefler.clear();
+    if (sureTimer) clearInterval(sureTimer);
+    if (hedefTimer) clearInterval(hedefTimer);
+    sureTimer = null;
+    hedefTimer = null;
+  }
+
+  function bitir() {
+    aktif = false;
+    temizle();
+    durumEl.textContent = "Bitti";
+    btnBasla.disabled = false;
+    btnBasla.textContent = "▶️ TEKRAR OYNA";
+
+    if (skor > State.rekor) {
+      State.rekor = skor;
+      State.guncelle();
+      Toast(`YENİ REKOR! ${skor} puan! 🏆 (ama ense hâlâ yok)`, "iyi", 4000);
+      konfetiPatlat(50);
+    } else {
+      Toast(`Oyun bitti. Skor: ${skor}. Ense: YOK. 💀`, "kotu", 3500);
+    }
+    Ses.yok();
+  }
+
+  function basla() {
+    if (aktif) return;
+    aktif = true;
+    skor = 0;
+    sure = 20;
+    skorEl.textContent = "0";
+    sureEl.textContent = "20";
+    durumEl.textContent = "Oynanıyor";
+    btnBasla.disabled = true;
+    btnBasla.textContent = "⏳ OYNANIYOR...";
+
+    temizle();
+    aktif = true; // temizle() sonrası tekrar true
+
+    // ilk hedefler
+    for (let i = 0; i < 3; i++) hedefOlustur();
+
+    hedefTimer = setInterval(hedefOlustur, 700);
+
+    sureTimer = setInterval(() => {
+      sure--;
+      sureEl.textContent = sure;
+      if (sure <= 0) bitir();
+      else if (sure <= 5) Ses.tik();
+    }, 1000);
+  }
+
+  btnBasla.addEventListener("click", basla);
+
+  // alana tıklamak da hedef üretir (bonus)
+  alan.addEventListener("click", () => {
+    if (aktif) hedefOlustur();
+  });
+
+  return { basla, bitir };
+})();
+
+/* ----------------------------------------------------------------
+   12) BAŞLIK FLICKER + KLAVYE KISAYOLLARI
+   ---------------------------------------------------------------- */
+const BASLIKLAR = [
+  "EMİR'İN ENSESİ YOOOOOK!",
+  "ENSE YOK! ENSE YOK!",
+  "🚨 ENSE ALARMI 🚨",
+  "YOK. YOK. YOK.",
+  "EMİR'İN ENSESİ YOOOOOK!",
+];
+
+let baslikIndex = 0;
+setInterval(() => {
+  baslikIndex = (baslikIndex + 1) % BASLIKLAR.length;
+  document.title = BASLIKLAR[baslikIndex];
+}, 700);
+
+// Klavye kısayolları
+document.addEventListener("keydown", (e) => {
+  const k = e.key.toLowerCase();
+  if (k === "a") enseAra();
+  else if (k === "p") panikYap();
+  else if (k === "f") partiDegistir();
+  else if (k === "s") sesDegistir();
+  else if (k === "q") soruIsaretiFirlat(15);
+  else if (k === " " && document.activeElement === document.body) {
+    e.preventDefault();
+    enseAra();
+  }
+});
+
+/* ----------------------------------------------------------------
+   13) BAŞLANGIÇ
+   ---------------------------------------------------------------- */
+function baslat() {
+  State.yukle();
+  State.guncelle();
+
+  // yıl
+  const yil = $("#yil");
+  if (yil) yil.textContent = "© " + new Date().getFullYear() + " — Ense Yok Inc.";
+
+  // buton bağlantıları
+  $("#btnAra").addEventListener("click", enseAra);
+  $("#btnPanik").addEventListener("click", panikYap);
+  $("#btnParti").addEventListener("click", partiDegistir);
+  $("#btnFirlat").addEventListener("click", () => soruIsaretiFirlat(15));
+  $("#btnSes").addEventListener("click", sesDegistir);
+
+  // hoş geldin
+  setTimeout(() => {
+    Toast("Hoş geldin! Emir'in ensesi YOK. 🚨", "", 4000);
+  }, 500);
+
+  // emir'e tıklayınca
+  $("#emir").addEventListener("click", () => {
+    Toast("Emir'e tıkladın. Ensesi hâlâ yok. 💀", "kotu", 2500);
+    Ses.yok();
+    soruIsaretiFirlat(8);
+  });
+
+  // ense yerine tıklayınca
+  $("#enseYeri").addEventListener("click", () => {
+    Toast("Orası ense yeri... ama BOŞ! 🕳️", "kotu", 2500);
+    Ses.yok();
+  });
+
+  // ilk yüklemede küçük bir konfeti
+  setTimeout(() => konfetiPatlat(20), 800);
+}
+
+document.addEventListener("DOMContentLoaded", baslat);
+</script>
+</body>
+</html>
